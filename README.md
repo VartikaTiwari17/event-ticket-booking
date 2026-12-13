@@ -20,7 +20,6 @@ A full-stack event ticket booking app built for the TDD kata.
 
     backend/       Express API, Prisma schema, tests
     frontend/      React + Tailwind app
-    prompts/       AI chat history
     screenshots/
 
 ## Setup
@@ -88,19 +87,20 @@ Result: 5 suites, 55 tests passed. Full output: backend/test-report.txt
 
 ## A note on git history
 
-I wrote the backend tests first on my machine, but I committed late, so the history does not show Red-Green cycles for every feature. I did not fake or backdate any commits.
+I wrote the backend feature by feature (tests first, then code) on my machine, but I only started committing at the end, so the git history does not show Red-Green-Refactor cycles. I did not fake or backdate any commits.
 
 ## My AI Usage
 
-Tools used: Claude (Anthropic). [add any other tool you used, e.g. Blackbox]
+Tools used: Claude (Anthropic). No other AI tools were used.
 
-How I used them:
-- Planning the structure and the order of work (auth, events, search, booking)
+How I used it:
+- Planning the project structure and the order of work (auth, events, search, booking)
 - Drafting test cases and then the implementation for each feature
 - Generating the React components and Tailwind styling
 - Debugging setup problems (low disk space, Prisma/TypeScript version conflicts, a stray node_modules in my home folder, git staging node_modules)
 
-What I did myself: [write honestly: ran the tests, fixed errors, tested the app in the browser, created sample events, etc.]
+What I did myself: I set up the environment, ran every test and fixed the errors, tested the whole app in the browser, created the admin user and sample events, took the screenshots, and prepared the repository for submission.
 
-Reflection: [3-5 honest sentences: what AI sped up, where it was wrong or needed correcting, what you learned about TDD, atomic seat updates and JWT.]
+Reflection: AI sped up the boilerplate, the test drafts and the React UI a lot. It also made mistakes that I had to catch, such as conflicting package versions, wrong file locations and code pasted with markdown fences. Working through these taught me to check outputs instead of trusting them blindly. I learned why seat updates must be atomic to avoid overbooking, how JWT auth and role checks protect admin routes, and why writing tests first helps. Next time I will commit in small Red-Green steps as I go.
 
+Every AI-assisted commit has a Co-authored-by trailer.
